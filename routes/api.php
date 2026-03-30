@@ -13,3 +13,4 @@ Route::apiResource('campaigns', CampaignController::class);
 
 Route::post('campaigns/{id}/donate', [DonationController::class, 'store']);
 Route::get('campaigns/{id}/donations', [DonationController::class, 'index']);
+Route::get('/campaigns', [CampaignController::class, 'index']);

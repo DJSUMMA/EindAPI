@@ -1,19 +1,28 @@
 <?php
 
 namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
+use App\Models\Campaign;
 
 class CampaignSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-public function run()
-{
-    \App\Models\Campaign::factory(10)->create()->each(function ($campaign) {
-        \App\Models\Donation::factory(rand(3, 10))->create([
-            'campaign_id' => $campaign->id
+    public function run(): void
+    {
+        Campaign::create([
+            'title' => 'First Campaign',
+            'description' => 'Test campaign',
+            'goal_amount' => 100,
+            'current_amount' => 0,
+            'is_active' => true
         ]);
-    });
-}
+
+        Campaign::create([
+            'title' => 'Second Campaign',
+            'description' => 'Another campaign',
+            'goal_amount' => 200,
+            'current_amount' => 50,
+            'is_active' => true
+        ]);
+    }
 }
